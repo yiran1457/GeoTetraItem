@@ -9,6 +9,7 @@ import ovo.yiran.geotetraitem.gecko.GeoTetraItemRenderer;
 import se.mickelus.tetra.items.modular.IModularItem;
 import se.mickelus.tetra.module.ItemModule;
 import se.mickelus.tetra.module.data.ModuleModel;
+import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
 
 import javax.annotation.Nullable;
@@ -18,7 +19,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-public interface IGeoRenderTetraItem<T extends Item & GeoAnimatable> extends IModularItem {
+public interface IGeoRenderTetraItem<T extends Item & GeoAnimatable> extends IModularItem , GeoItem {
 
     Cache<String, List<GeoTetraItemRenderer<T>>> getRendererCache();
 
