@@ -6,12 +6,12 @@ import com.mojang.logging.LogUtils;
 import com.mojang.serialization.JsonOps;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
 import java.io.File;
@@ -37,9 +37,9 @@ public class RegisterManager {
             var data = load(dataFile);
             var itemData = parse(data);
             for (TetraItemData tetraItemData : itemData) {
-                var rl = new ResourceLocation(tetraItemData.id()) ;
+                var rl = ResourceLocation.parse(tetraItemData.id());
                 if(!registers.containsKey(rl.getNamespace())){
-                    registers.put(rl.getNamespace(),DeferredRegister.create(ForgeRegistries.ITEMS,rl.getNamespace()));
+                    registers.put(rl.getNamespace(),DeferredRegister.create(Registries.ITEM,rl.getNamespace()));
                 }
                 registers.get(rl.getNamespace())
                         .register(rl.getPath(),tetraItemData::create);

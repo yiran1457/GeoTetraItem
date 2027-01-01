@@ -2,8 +2,8 @@ package ovo.yiran.geotetraitem.gecko;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import se.mickelus.tetra.module.data.ModuleModel;
-import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import se.mickelus.tetra.module.model.AbstractTextureModelData;
+import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.model.GeoModel;
 
 public class ModularItemModel<T extends Item & GeoAnimatable> extends GeoModel<T> {
@@ -11,10 +11,10 @@ public class ModularItemModel<T extends Item & GeoAnimatable> extends GeoModel<T
     private ResourceLocation texturePath;
     private ResourceLocation animationsPath;
 
-    public ModularItemModel(ModuleModel moduleModel) {
-        modelPath = buildFormattedModelPath(moduleModel.location);
-        texturePath = buildFormattedTexturePath(moduleModel.location);
-        animationsPath = buildFormattedAnimationPath(moduleModel.location);
+    public ModularItemModel(AbstractTextureModelData moduleModel) {
+        modelPath = buildFormattedModelPath(moduleModel.getLocation());
+        texturePath = buildFormattedTexturePath(moduleModel.getLocation());
+        animationsPath = buildFormattedAnimationPath(moduleModel.getLocation());
     }
 
     @Override
@@ -33,15 +33,15 @@ public class ModularItemModel<T extends Item & GeoAnimatable> extends GeoModel<T
     }
 
     public ResourceLocation buildFormattedModelPath(ResourceLocation basePath) {
-        return new ResourceLocation(basePath.getNamespace(), "geo/" + basePath.getPath() + ".geo.json");
+        return ResourceLocation.fromNamespaceAndPath(basePath.getNamespace(), "geo/" + basePath.getPath() + ".geo.json");
     }
 
     public ResourceLocation buildFormattedAnimationPath(ResourceLocation basePath) {
-        return new ResourceLocation(basePath.getNamespace(), "animations/" + basePath.getPath() + ".animation.json");
+        return ResourceLocation.fromNamespaceAndPath(basePath.getNamespace(), "animations/" + basePath.getPath() + ".animation.json");
     }
 
     public ResourceLocation buildFormattedTexturePath(ResourceLocation basePath) {
-        return new ResourceLocation(basePath.getNamespace(), "textures/" + basePath.getPath() + ".png");
+        return ResourceLocation.fromNamespaceAndPath(basePath.getNamespace(), "textures/" + basePath.getPath() + ".png");
     }
 
 }
